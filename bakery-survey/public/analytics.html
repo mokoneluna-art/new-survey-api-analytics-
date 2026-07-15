@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakery Survey Dashboard</title>
+    <link rel="stylesheet" href="suv.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+    <style>
+        /* Extra custom dashboard overrides */
+        .analytics-card {
+            background: #ffffff;
+            border: 2px solid #f0e4d7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ebdcd0;
+        }
+        .stat-row:last-child { border-bottom: none; }
+        .stat-count {
+            font-weight: bold;
+            color: #8c6239;
+            background: #fdf5ed;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .question-heading {
+            margin-top: 14px;
+            margin-bottom: 4px;
+            color: #4a3728;
+            font-size: 1rem;
+        }
+        .suggestion-item {
+            border-left: 3px solid #8c6239;
+            padding-left: 10px;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        table.responses-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        table.responses-table th, table.responses-table td {
+            text-align: left;
+            padding: 8px 6px;
+            border-bottom: 1px solid #f0e4d7;
+            vertical-align: top;
+        }
+        table.responses-table th {
+            color: #8c6239;
+            white-space: nowrap;
+        }
+        .table-scroll {
+            overflow-x: auto;
+        }
+        /* Pie chart grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 10px;
+        }
+        .chart-block {
+            text-align: center;
+        }
+        .chart-block canvas {
+            max-height: 220px;
+        }
+        .no-data-msg {
+            color: #a3866c;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="survey-container" style="max-width: 900px;">
+        <header>
+            <h1>Bakery Analytics Dashboard 📊</h1>
+            <p>Real-time metrics from your website survey submissions.</p>
+        </header>
+
+        <div class="analytics-card">
+            <h3>Total Responses Collected: <span id="totalSubmissions" style="color: #8c6239;">0</span></h3>
+        </div>
+
+        <div class="analytics-card" id="statsContainer">
+            <h3>Answer Breakdown (by question)</h3>
+            <div id="statsCharts" class="charts-grid"></div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Qualitative Feedback &amp; Suggestions</h3>
+            <hr style="border: 1px dashed #ebdcd0; margin: 15px 0;">
+            <div id="suggestionsContainer">
+                <ul id="suggestionsList"></ul>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <h3>All Responses (raw)</h3>
+            <hr style="border: 1px dashed #ebdcd0; margin: 15px 0;">
+            <div class="table-scroll">
+                <table class="responses-table" id="responsesTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Gluten</th>
+                            <th>Nuts</th>
+                            <th>Dairy</th>
+                            <th>Eggs</th>
+                            <th>Soy</th>
+                            <th>Labeling</th>
+                            <th>Suggestion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="responsesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const QUESTION_LABELS = {
+            step1: "Gluten sensitivity / celiac?",
+            step2: "Nut allergy?",
+            step3: "Dairy sensitivity?",
+            step4: "Egg allergy?",
+            step5: "Soy / nut-filling sensitivity?",
+            step6: "Allergen labeling matter?"
+        };
+
+        // A warm palette that matches the bakery theme, cycled per slice.
+        const PIE_COLORS = ['#8c6239', '#c69b7b', '#e8c9a0', '#a3866c', '#dcbfa6', '#6d4a27'];
+
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('/api/analytics')
+                .then(response => response.json())
+                .then(data => {
+                    // 1. Update total responses counter
+                    document.getElementById('totalSubmissions').innerText = data.totalSubmissions;
+
+                    // 2. Render one pie chart per question
+                    const chartsContainer = document.getElementById('statsCharts');
+                    chartsContainer.innerHTML = '';
+                    if (data.quantitativeData) {
+                        Object.keys(data.quantitativeData).forEach(stepKey => {
+                            const counts = data.quantitativeData[stepKey];
+                            const optionKeys = Object.keys(counts);
+
+                            const block = document.createElement('div');
+                            block.className = 'chart-block';
+
+                            const heading = document.createElement('p');
+                            heading.className = 'question-heading';
+                            heading.innerText = QUESTION_LABELS[stepKey] || stepKey;
+                            block.appendChild(heading);
+
+                            if (optionKeys.length === 0) {
+                                const empty = document.createElement('p');
+                                empty.className = 'no-data-msg';
+                                empty.innerText = 'No responses yet.';
+                                block.appendChild(empty);
+                            } else {
+                                const canvas = document.createElement('canvas');
+                                block.appendChild(canvas);
+
+                                new Chart(canvas.getContext('2d'), {
+                                    type: 'pie',
+                                    data: {
+                                        labels: optionKeys,
+                                        datasets: [{
+                                            data: optionKeys.map(k => counts[k]),
+                                            backgroundColor: optionKeys.map((_, i) => PIE_COLORS[i % PIE_COLORS.length]),
+                                            borderColor: '#ffffff',
+                                            borderWidth: 2
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        plugins: {
+                                            legend: {
+                                                position: 'bottom',
+                                                labels: { boxWidth: 12, font: { size: 10 } }
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+
+                            chartsContainer.appendChild(block);
+                        });
+                    }
+
+                    // 3. Clear out any old placeholder messages, then render suggestions
+                    const listContainer = document.getElementById('suggestionsList');
+                    listContainer.innerHTML = '';
+                    if (data.qualitativeFeedback && data.qualitativeFeedback.length > 0) {
+                        data.qualitativeFeedback.forEach(text => {
+                            const listItem = document.createElement('li');
+                            listItem.innerText = text;
+                            listItem.style.margin = "10px 0";
+                            listContainer.appendChild(listItem);
+                        });
+                    } else {
+                        listContainer.innerHTML = '<li>No suggestions submitted yet.</li>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching analytics:', error);
+                });
+
+            // 4. Fetch and render every raw response, including exactly which
+            // option was chosen for each question — not just aggregated counts.
+            fetch('/api/submissions')
+                .then(response => response.json())
+                .then(submissions => {
+                    const tbody = document.getElementById('responsesBody');
+                    tbody.innerHTML = '';
+                    if (!submissions || submissions.length === 0) {
+                        const row = document.createElement('tr');
+                        row.innerHTML = '<td colspan="8">No responses submitted yet.</td>';
+                        tbody.appendChild(row);
+                        return;
+                    }
+                    submissions.forEach((submission, index) => {
+                        const row = document.createElement('tr');
+                        const cells = [
+                            index + 1,
+                            submission.step1 || '—',
+                            submission.step2 || '—',
+                            submission.step3 || '—',
+                            submission.step4 || '—',
+                            submission.step5 || '—',
+                            submission.step6 || '—',
+                            submission.suggestions || '—'
+                        ];
+                        cells.forEach(value => {
+                            const td = document.createElement('td');
+                            td.innerText = value;
+                            row.appendChild(td);
+                        });
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching submissions:', error);
+                });
+        });
+    </script>
+</body>
+</html>

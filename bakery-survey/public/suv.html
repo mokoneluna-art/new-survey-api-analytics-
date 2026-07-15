@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ore's Baked Goods - Survey</title>
+    <link rel="stylesheet" href="suv.css">
+</head>
+<body>
+    <div class="survey-container">
+        <header>
+            <h1>Help Us Bake the Perfect Website! 🥐</h1>
+            <p>Hey there, pastry lovers! Before we design our new online home, we'd love to understand your dietary needs and allergies around baked goods, so every customer can shop with confidence.</p>
+        </header>
+
+        <!-- Progress indicator: 6 questions + a final suggestions step -->
+        <div class="progress-track" id="progressTrack" aria-hidden="true">
+            <span class="progress-dot active" data-dot="1"></span>
+            <span class="progress-dot" data-dot="2"></span>
+            <span class="progress-dot" data-dot="3"></span>
+            <span class="progress-dot" data-dot="4"></span>
+            <span class="progress-dot" data-dot="5"></span>
+            <span class="progress-dot" data-dot="6"></span>
+            <span class="progress-dot" data-dot="7"></span>
+        </div>
+
+        <form id="bakerySurvey" novalidate>
+
+            <div class="survey-step" data-step="1">
+                <p class="step-label">Question 1 of 7</p>
+                <label>1. Do you have a gluten sensitivity or celiac disease?</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step1" value="Yes, need gluten-free" required>
+                        Yes, I need gluten-free options
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step1" value="No restrictions">
+                        No restrictions, gluten is fine
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step1" value="Prefer lighter gluten options">
+                        Sometimes, I prefer lighter gluten options
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="2">
+                <p class="step-label">Question 2 of 7</p>
+                <label>2. Are you allergic to nuts (almond, hazelnut, pecan, etc.) often used in pastries?</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step2" value="Yes, avoid completely" required>
+                        Yes, avoid completely
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step2" value="No allergy">
+                        No, I'm fine with nuts
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step2" value="Mild sensitivity">
+                        Mild sensitivity, small amounts okay
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="3">
+                <p class="step-label">Question 3 of 7</p>
+                <label>3. How do dairy ingredients like butter, cream and milk affect you?</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step3" value="Lactose intolerant" required>
+                        Lactose intolerant
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step3" value="No issues">
+                        No issues at all
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step3" value="Prefer dairy-free alternatives">
+                        I prefer dairy-free alternatives
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="4">
+                <p class="step-label">Question 4 of 7</p>
+                <label>4. Do you have an egg allergy? (Eggs are common in brioche, meringues, and glazes.)</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step4" value="Yes, need egg-free" required>
+                        Yes, I need egg-free options
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step4" value="No, eggs are fine">
+                        No, eggs are fine
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step4" value="Occasionally avoid eggs">
+                        I occasionally avoid eggs
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="5">
+                <p class="step-label">Question 5 of 7</p>
+                <label>5. Are you sensitive to soy or nut-based fillings sometimes used in pastries?</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step5" value="Yes" required>
+                        Yes
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step5" value="No">
+                        No
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step5" value="Not sure">
+                        Not sure
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="6">
+                <p class="step-label">Question 6 of 7</p>
+                <label>6. Would clear allergen labeling on our packaging matter to you?</label>
+                <div class="option-list">
+                    <label class="option">
+                        <input type="radio" name="step6" value="Yes, essential for me" required>
+                        Yes, essential for me
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step6" value="Not necessary">
+                        Not necessary
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="step6" value="Only for severe allergens">
+                        Only for severe allergens (e.g. nuts)
+                    </label>
+                </div>
+            </div>
+
+            <div class="survey-step" data-step="7">
+                <p class="step-label">Question 7 of 7</p>
+                <label for="suggestions">Anything else we should know about your allergies, dietary needs, or ideas for our baked goods?</label><br>
+                <textarea id="suggestions" name="suggestions" rows="4" placeholder="Type your ideas here..."></textarea>
+                <button type="submit" class="submit-btn">Submit Survey</button>
+            </div>
+
+            <button type="button" class="back-btn" id="backBtn">&larr; Back</button>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const steps = Array.from(document.querySelectorAll('.survey-step'));
+            const dots = Array.from(document.querySelectorAll('.progress-dot'));
+            const backBtn = document.getElementById('backBtn');
+            let currentStep = 1;
+
+            function showStep(stepNumber) {
+                steps.forEach(step => {
+                    step.classList.toggle('active', Number(step.dataset.step) === stepNumber);
+                });
+                dots.forEach(dot => {
+                    const dotNumber = Number(dot.dataset.dot);
+                    dot.classList.toggle('active', dotNumber === stepNumber);
+                    dot.classList.toggle('completed', dotNumber < stepNumber);
+                });
+                backBtn.style.visibility = stepNumber === 1 ? 'hidden' : 'visible';
+                currentStep = stepNumber;
+            }
+
+            // Selecting an option "redirects" to the next question automatically
+            steps.forEach(step => {
+                const radios = step.querySelectorAll('input[type="radio"]');
+                radios.forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        const stepNumber = Number(step.dataset.step);
+                        if (stepNumber < steps.length) {
+                            setTimeout(() => showStep(stepNumber + 1), 300);
+                        }
+                    });
+                });
+            });
+
+            backBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    showStep(currentStep - 1);
+                }
+            });
+
+            showStep(1);
+
+            document.getElementById('bakerySurvey').addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const formData = new FormData(this);
+
+                const surveyPayload = {
+                    step1: formData.get('step1'),
+                    step2: formData.get('step2'),
+                    step3: formData.get('step3'),
+                    step4: formData.get('step4'),
+                    step5: formData.get('step5'),
+                    step6: formData.get('step6'),
+                    suggestions: formData.get('suggestions')
+                };
+
+                fetch('/api/survey', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(surveyPayload)
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            alert('Thank you! Your survey results have been submitted successfully.');
+                            this.reset();
+                            showStep(1);
+                        } else {
+                            alert('Oops! Something went wrong on the server. Status: ' + response.status);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error submitting survey:', error);
+                        alert('Could not connect to the server. Please check your network backend connection.');
+                    });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* Reset & Fonts */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Warm cream base, with a scattering of hand-drawn croissants
+       laminated faintly into the background so it stays readable. */
+    background-color: #fdfaf6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%23c69b7b' stroke-width='2.5' stroke-linecap='round'%3E%3Cg transform='translate(10,20) rotate(-8)'%3E%3Cpath d='M8 55 C2 35 12 15 34 10 C22 22 18 42 28 58 C38 76 64 84 86 72 C74 90 46 94 26 86 C12 80 10 66 8 55 Z' fill='%23e8c9a0' fill-opacity='0.35' stroke-opacity='0.3'/%3E%3Cpath d='M18 42 C30 37 46 39 56 47' stroke-opacity='0.25'/%3E%3Cpath d='M16 58 C30 52 50 55 64 63' stroke-opacity='0.25'/%3E%3Cpath d='M20 72 C34 68 52 71 66 78' stroke-opacity='0.25'/%3E%3C/g%3E%3Cg transform='translate(120,110) rotate(14) scale(0.75)'%3E%3Cpath d='M8 55 C2 35 12 15 34 10 C22 22 18 42 28 58 C38 76 64 84 86 72 C74 90 46 94 26 86 C12 80 10 66 8 55 Z' fill='%23e8c9a0' fill-opacity='0.3' stroke-opacity='0.25'/%3E%3Cpath d='M18 42 C30 37 46 39 56 47' stroke-opacity='0.2'/%3E%3Cpath d='M16 58 C30 52 50 55 64 63' stroke-opacity='0.2'/%3E%3Cpath d='M20 72 C34 68 52 71 66 78' stroke-opacity='0.2'/%3E%3C/g%3E%3Cg transform='translate(150,10) rotate(-20) scale(0.55)'%3E%3Cpath d='M8 55 C2 35 12 15 34 10 C22 22 18 42 28 58 C38 76 64 84 86 72 C74 90 46 94 26 86 C12 80 10 66 8 55 Z' fill='%23e8c9a0' fill-opacity='0.28' stroke-opacity='0.22'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 220px;
+    color: #4a3728; /* Deep cocoa brown text */
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Form Container */
+.survey-container {
+    background: #ffffff;
+    max-width: 650px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(74, 55, 40, 0.08);
+    border: 1px solid #f3ebe1;
+}
+
+/* Header Text */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #8c6239; /* Warm brown-gold */
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #705a49;
+}
+
+/* Progress dots */
+.progress-track {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f0e4d7;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.progress-dot.active {
+    background: #8c6239;
+    transform: scale(1.25);
+}
+
+.progress-dot.completed {
+    background: #c69b7b;
+}
+
+/* Individual Survey Steps (one visible at a time) */
+.survey-step {
+    display: none;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    animation: fadeInStep 0.35s ease;
+}
+
+.survey-step.active {
+    display: block;
+}
+
+@keyframes fadeInStep {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c69b7b;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.survey-step > label {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #4a3728;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Options */
+.option {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 2px solid #f0e4d7;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.option:hover {
+    background: #f7ede2;
+    border-color: #dcbfa6;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(140, 98, 57, 0.05);
+}
+
+.option input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #8c6239;
+    transform: scale(1.1);
+}
+
+.option:has(input:checked) {
+    background: #fdf5ed;
+    border-color: #8c6239;
+}
+
+/* Textarea / Suggestion Box */
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #dcbfa6;
+    background-color: #fdfbf7;
+    resize: vertical;
+    font-size: 0.95rem;
+    color: #4a3728;
+    margin-bottom: 20px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #8c6239;
+    background-color: #fff;
+}
+
+/* Submit Button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    background-color: #8c6239;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #6d4a27;
+}
+
+/* Back button */
+.back-btn {
+    display: block;
+    margin: 18px auto 0;
+    background: none;
+    border: none;
+    color: #a3866c;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.back-btn:hover {
+    color: #6d4a27;
+}
